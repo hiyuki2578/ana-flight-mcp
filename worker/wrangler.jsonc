@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ana-flight-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // MCP SDK が node: のモジュールを読み込むことがあるので、Node 互換を有効にしておく
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+  // シークレット（wrangler secret put で入れる）: ODPT_ACCESS_TOKEN、MCP_AUTH_TOKEN
+}
