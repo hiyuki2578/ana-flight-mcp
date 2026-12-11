@@ -119,6 +119,7 @@ export class OdptClient {
     const url = new URL(`./${type}`, this.baseUrl);
     for (const [k, v] of filters) url.searchParams.append(k, v);
     url.searchParams.append("acl:consumerKey", this.token.trim());
+    // URLSearchParams は名前のコロンも %3A にして送る（acl%3AconsumerKey）。ODPT はどちらでも受け付ける
 
     const response = await fetch(url, { headers: { Accept: "application/json" } });
     const body = await response.text();
